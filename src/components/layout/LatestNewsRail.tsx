@@ -36,7 +36,7 @@ export function LatestNewsRail({ articles }: { articles?: Article[] } = {}) {
       <div className="flex items-center gap-2 mb-3">
         <MapleLeaf className="w-6 h-6 flex-shrink-0" />
         <span className="font-display font-black text-xl tracking-tight text-[#1a1a1a] dark:text-white">
-          CANADA NEWS
+          CANADA<span className="text-canadaRed">247</span>
         </span>
         <div className="w-2 h-2 rounded-full bg-canadaRed ml-auto pulse-dot flex-shrink-0" aria-label="Live indicator" />
       </div>
