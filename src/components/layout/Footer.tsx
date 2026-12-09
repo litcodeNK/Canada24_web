@@ -79,7 +79,7 @@ export function Footer() {
         {/* Bottom bar */}
         <div className="pt-6 border-t border-gray-300 dark:border-[#2A2A2A] flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
           <p className="text-[12px] text-gray-500 font-sans">
-            © {new Date().getFullYear()} Canada News. All rights reserved.
+            © {new Date().getFullYear()} Canada247. All rights reserved.
           </p>
           <nav aria-label="Legal links" className="flex items-center gap-4">
             <Link

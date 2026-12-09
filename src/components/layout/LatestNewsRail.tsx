@@ -49,7 +49,7 @@ export function LatestNewsRail({ articles }: { articles?: Article[] } = {}) {
         ) : embeddedVideoUrl ? (
           <iframe
             src={embeddedVideoUrl}
-            title={featuredVideo?.title ?? 'Canada News video'}
+            title={featuredVideo?.title ?? 'Canada247 video'}
             className="absolute inset-0 w-full h-full"
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             allowFullScreen
@@ -71,7 +71,7 @@ export function LatestNewsRail({ articles }: { articles?: Article[] } = {}) {
       <div className="mt-3 mb-6">
         <p className="font-serif font-bold text-[17px] leading-snug text-[#1a1a1a] dark:text-white">
           <span className="text-red-600 mr-1">• {featuredVideo?.isLive ? 'Live /' : 'Video /'}</span>
-          {featuredVideo?.title ?? 'Stay Tuned — Canada News Now'}
+          {featuredVideo?.title ?? 'Stay Tuned — Canada247'}
         </p>
         <Link href={watchHref} className="inline-block mt-2 text-sm font-semibold text-blue-500 hover:underline">
           Open player

@@ -8,6 +8,7 @@ import { clsx } from 'clsx';
 import { SECTION_NAV } from '@/lib/nav';
 import { AnimatedButton } from '@/components/ui/AnimatedButton';
 import { Logo } from '@/components/brand/Logo';
+import { Tagline } from '@/components/brand/Tagline';
 
 interface SidebarProps {
   open: boolean;
@@ -79,9 +80,7 @@ export function Sidebar({ open, onClose }: SidebarProps) {
           {/* Logo */}
           <div className="relative z-10 flex flex-col items-start gap-2">
             <Logo surface="onDark" className="h-14 drop-shadow-xl" />
-            <span className="text-white/60 text-[10px] tracking-[0.18em] font-medium uppercase">
-              Canada in real time
-            </span>
+            <Tagline className="flex-wrap gap-y-1 text-[12px] text-white/85 font-sans" />
           </div>
         </div>
 

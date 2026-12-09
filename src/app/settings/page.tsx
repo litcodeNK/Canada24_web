@@ -124,7 +124,7 @@ export default function SettingsPage() {
         {/* GENERAL */}
         <Section title="GENERAL">
           <div className="px-4 py-3.5">
-            <span className="text-sm text-gray-500 dark:text-gray-400">Canada 247 – Canada In Real Time</span>
+            <span className="text-sm text-gray-500 dark:text-gray-400">Canada247 · Newcomer Guide | Housing | Jobs | PR | First Car</span>
           </div>
           <div className="border-t border-gray-100 dark:border-[#2A2A2A] px-4 py-3.5">
             <span className="text-sm text-gray-400">Version 1.0.0</span>

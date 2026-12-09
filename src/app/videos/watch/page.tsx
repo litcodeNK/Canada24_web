@@ -21,7 +21,7 @@ function readParam(
 export default function WatchVideoPage({ searchParams }: WatchVideoPageProps) {
   const item: VideoItem = {
     id: 'watch',
-    title: readParam(searchParams, 'title') ?? 'Canada News Video',
+    title: readParam(searchParams, 'title') ?? 'Canada247 Video',
     description: readParam(searchParams, 'description'),
     duration: undefined,
     showDuration: false,

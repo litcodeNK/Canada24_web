@@ -14,7 +14,7 @@ export default function PrivacyPolicyPage() {
     <LegalPage
       title="Privacy Policy"
       effectiveDate={EFFECTIVE_DATE}
-      intro={`Canada247 ("Canada247", "we", "us", or "our") operates the Canada247 website (canada247.news) and the Canada247 mobile application (together, the "Service"). This Privacy Policy explains what information we collect, how we use it, and the choices you have.`}
+      intro={`Canada247 ("Canada247", "we", "us", or "our") operates the Canada247 website (canada247.ca) and the Canada247 mobile application (together, the "Service"). This Privacy Policy explains what information we collect, how we use it, and the choices you have.`}
     >
       <LegalSection title="1. Information We Collect">
         <p>
