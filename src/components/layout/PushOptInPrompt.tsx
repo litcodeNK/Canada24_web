@@ -65,7 +65,7 @@ export function PushOptInPrompt() {
   };
 
   return (
-    <div className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-96 z-50 rounded-2xl border border-[#E8E8E8] dark:border-[#2A2A2A] bg-white dark:bg-[#1a1a1a] shadow-xl p-4">
+    <div data-push-prompt className="fixed bottom-4 left-4 right-4 sm:left-auto sm:right-4 sm:w-96 z-50 rounded-2xl border border-[#E8E8E8] dark:border-[#2A2A2A] bg-white dark:bg-[#1a1a1a] shadow-xl p-4">
       <div className="flex items-start gap-3">
         <div className="flex-shrink-0 w-9 h-9 rounded-full bg-canadaRed/10 flex items-center justify-center">
           <Bell className="w-4.5 h-4.5 text-canadaRed" />

@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { SECTION_NAV } from '@/lib/nav';
 import { Logo } from '@/components/brand/Logo';
+import { Tagline } from '@/components/brand/Tagline';
 import { FloatingBubbles } from '@/components/ui/FloatingBubbles';
 
 const FOOTER_COLS = [
@@ -46,11 +47,10 @@ export function Footer() {
       <div className="relative z-10 max-w-[1400px] mx-auto px-4 sm:px-6 py-10">
 
         {/* Logo row */}
-        <div className="flex items-center gap-3 mb-8 pb-6 border-b border-gray-300 dark:border-[#2A2A2A]">
+        <div className="flex flex-wrap items-center gap-x-4 gap-y-3 mb-8 pb-6 border-b border-gray-300 dark:border-[#2A2A2A]">
           <Logo className="h-12 flex-shrink-0" />
-          <span className="text-[10px] text-gray-500 font-medium tracking-widest uppercase font-sans">
-            Canada in Real Time
-          </span>
+          <span className="hidden sm:block h-9 w-px bg-gray-300 dark:bg-[#333]" aria-hidden="true" />
+          <Tagline className="flex-wrap gap-y-1 text-[12.5px] sm:text-[13.5px] text-navy dark:text-[#E5E5E5] font-sans" />
         </div>
 
         {/* Columns */}

@@ -19,8 +19,6 @@ import { getDirectVideoUrl, parseYouTubeId } from '@/lib/video';
 import type { VideoItem } from '@/types/video';
 import { useRouter } from 'next/navigation';
 import type { Article } from '@/context/AppContext';
-import { AnimatedButton } from '@/components/ui/AnimatedButton';
-import { Logo } from '@/components/brand/Logo';
 
 /**
  * Categories shown on the homepage — deliberately just the 4 real-news items
@@ -35,7 +33,7 @@ const HOMEPAGE_SECTIONS = SECTION_NAV.filter(
 );
 
 export default function TopStoriesPage() {
-  const { topStories, communityStories, loadingNews, refreshNews, onboardingComplete, hasSeenWelcome, completeWelcome, appReady } = useApp();
+  const { topStories, communityStories, loadingNews, refreshNews, onboardingComplete, appReady } = useApp();
   const { user, isAuthLoading } = useAuth();
   const router = useRouter();
 
@@ -81,23 +79,14 @@ export default function TopStoriesPage() {
   }, []);
 
   useEffect(() => {
-    if (appReady && hasSeenWelcome && !isAuthLoading && user && !onboardingComplete) router.replace('/onboarding/regions');
-  }, [appReady, hasSeenWelcome, isAuthLoading, user, onboardingComplete, router]);
+    if (appReady && !isAuthLoading && user && !onboardingComplete) router.replace('/onboarding/regions');
+  }, [appReady, isAuthLoading, user, onboardingComplete, router]);
 
   if (!appReady || isAuthLoading) return (
     <div className="flex items-center justify-center min-h-screen bg-white dark:bg-[#0D0D0D]">
       <div className="w-8 h-8 border-2 border-canadaRed border-t-transparent rounded-full animate-spin" />
     </div>
   );
-
-  if (!hasSeenWelcome) {
-    return (
-      <WelcomeScreen
-        isAuthenticated={Boolean(user)}
-        onContinue={completeWelcome}
-      />
-    );
-  }
 
   if (user && !onboardingComplete) return (
     <div className="flex items-center justify-center min-h-screen bg-white dark:bg-[#0D0D0D]">
@@ -260,61 +249,6 @@ export default function TopStoriesPage() {
         </div>
       )}
     </AppShell>
-  );
-}
-
-function WelcomeScreen({
-  isAuthenticated,
-  onContinue,
-}: {
-  isAuthenticated: boolean;
-  onContinue: () => void;
-}) {
-  return (
-    <main className="relative flex min-h-screen flex-col overflow-hidden bg-[#060606] text-white">
-      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(213,43,30,0.16),transparent_46%)]" />
-
-      <section className="relative z-10 mx-auto flex min-h-screen w-full max-w-md flex-col px-7 pb-10 pt-12 text-center">
-        <div className="flex-1 flex flex-col items-center justify-center">
-          <Logo surface="onDark" priority className="mx-auto h-[120px] drop-shadow-lg" />
-
-          <div className="mt-10">
-            <h1 className="font-sans text-[38px] font-black leading-[1.05] tracking-[-0.03em] text-white">
-              News. Updates.
-              <br />
-              Canada. Always.
-            </h1>
-            <p className="mx-auto mt-5 max-w-[300px] text-base leading-7 text-white/75">
-              We&rsquo;ve got you covered — a sharper daily briefing built for readers who want clarity and a stronger sense of what matters next.
-            </p>
-          </div>
-        </div>
-
-        {isAuthenticated ? (
-          <button
-            onClick={onContinue}
-            className="block w-full rounded-[18px] bg-[#ff2b23] px-6 py-4 text-center text-[18px] font-bold text-white transition-colors hover:bg-[#e2251e]"
-          >
-            Continue to view news
-          </button>
-        ) : (
-          <div className="space-y-4">
-            <AnimatedButton href="/auth/email" block>
-              Sign in
-            </AnimatedButton>
-            <AnimatedButton href="/auth/email" variant="light" block>
-              Create a free account
-            </AnimatedButton>
-            <button
-              onClick={onContinue}
-              className="pt-2 text-sm font-medium text-white/62 transition-colors hover:text-white"
-            >
-              Skip for now
-            </button>
-          </div>
-        )}
-      </section>
-    </main>
   );
 }
 
