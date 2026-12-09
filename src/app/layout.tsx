@@ -1,28 +1,32 @@
 import type { Metadata } from 'next';
-import { Bebas_Neue, Inter, Source_Serif_4 } from 'next/font/google';
+import localFont from 'next/font/local';
 import './globals.css';
 import { Providers } from './providers';
 
-const bebasNeue = Bebas_Neue({
-  subsets: ['latin'],
+// Fonts are bundled in ./fonts (latin subsets of the Google Fonts files,
+// SIL Open Font License) so builds never depend on reaching Google Fonts.
+const bebasNeue = localFont({
+  src: './fonts/bebas-neue-latin-400.woff2',
   variable: '--font-bebas',
   weight: '400',
   display: 'swap',
 });
 
-const inter = Inter({
-  subsets: ['latin'],
+const inter = localFont({
+  src: './fonts/inter-latin-var.woff2',
   variable: '--font-inter',
-  weight: ['400', '500', '600', '700', '900'],
+  weight: '400 900',
   display: 'swap',
 });
 
-const sourceSerif = Source_Serif_4({
-  subsets: ['latin'],
+const sourceSerif = localFont({
+  src: [
+    { path: './fonts/source-serif-4-latin-var.woff2', weight: '400 900', style: 'normal' },
+    { path: './fonts/source-serif-4-latin-var-italic.woff2', weight: '400 900', style: 'italic' },
+  ],
   variable: '--font-serif',
-  weight: ['400', '600', '700', '800', '900'],
-  style: ['normal', 'italic'],
   display: 'swap',
+  adjustFontFallback: 'Times New Roman',
 });
 
 export const metadata: Metadata = {
